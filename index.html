@@ -10,7 +10,7 @@
   <meta property="og:description" content="Desktop and mobile research tools I built with psychology and nursing teams.">
   <meta property="og:url" content="https://yoobato.github.io/research-software/">
   <link rel="canonical" href="https://yoobato.github.io/research-software/">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <header class="site-header wrap">
@@ -53,12 +53,26 @@
         <p class="eyebrow">Yonsei University · Psychology</p>
         <h2>FaceA, Yface &amp; Ycog</h2>
         <p class="summary">Desktop and Android training tools for studies with autistic children and adolescents.</p>
-        <figure class="case-figure">
-          <a href="https://www.accesson.kr/healthpsy/assets/pdf/28333/journal-28-2-447.pdf#page=10">
-            <img width="530" height="325" src="assets/ycog-published-task.webp" alt="Ycog task screen showing sushi on a conveyor belt and accept and discard options" loading="lazy" decoding="async">
-          </a>
-          <figcaption>Ycog training task, cropped from Figure 2 in <a href="https://doi.org/10.17315/kjhp.2023.28.2.011">Lee and Chung (2023), <em>Korean Journal of Health Psychology</em></a>. <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. <a href="https://www.accesson.kr/healthpsy/assets/pdf/28333/journal-28-2-447.pdf#page=10">View the published Yface and Ycog figures.</a></figcaption>
-        </figure>
+        <fieldset class="case-slider">
+          <legend>Published app screens</legend>
+          <input type="radio" name="face-app-screen" id="screen-yface" checked>
+          <label for="screen-yface">Yface</label>
+          <input type="radio" name="face-app-screen" id="screen-ycog">
+          <label for="screen-ycog">Ycog</label>
+          <figure class="case-figure slide-yface">
+            <a href="https://www.accesson.kr/healthpsy/assets/pdf/28333/journal-28-2-447.pdf#page=10">
+              <img width="530" height="323" src="assets/yface-published-task.webp" alt="Yface training task asking the player to match the eyes they saw previously" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Yface training task, cropped from Figure 1.</figcaption>
+          </figure>
+          <figure class="case-figure slide-ycog">
+            <a href="https://www.accesson.kr/healthpsy/assets/pdf/28333/journal-28-2-447.pdf#page=10">
+              <img width="530" height="325" src="assets/ycog-published-task.webp" alt="Ycog training task showing sushi on a conveyor belt and eat or discard options" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Ycog training task, cropped from Figure 2.</figcaption>
+          </figure>
+          <p class="figure-link"><a href="https://doi.org/10.17315/kjhp.2023.28.2.011">Lee and Chung (2023), <em>Korean Journal of Health Psychology</em></a>. <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</p>
+        </fieldset>
       </header>
       <div class="case-body">
         <p>FaceA was a Windows desktop application with eight training games. Yface brought related training to Android, and Ycog provided a separate cognitive-training condition for comparison.</p>
