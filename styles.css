@@ -27,9 +27,23 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   padding-block: 1.4rem;
   font-size: .94rem;
 }
-.site-header { border-bottom: 1px solid var(--rule); }
+.site-header {
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  row-gap: .6rem;
+  border-bottom: 1px solid var(--rule);
+}
 .site-footer { border-top: 1px solid var(--rule); color: var(--muted); }
 .wordmark { color: var(--text); font-weight: 700; text-decoration: none; }
+.profile-links { display: flex; flex-wrap: wrap; gap: .5rem 1.15rem; }
+.profile-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  text-decoration: none;
+}
+.profile-links a:hover { text-decoration: underline; }
+.profile-links svg { width: 1em; height: 1em; flex: none; }
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
