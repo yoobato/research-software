@@ -30,7 +30,22 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .site-header { border-bottom: 1px solid var(--rule); }
 .site-footer { border-top: 1px solid var(--rule); color: var(--muted); }
 .wordmark { color: var(--text); font-weight: 700; text-decoration: none; }
-.intro { padding-block: clamp(3rem, 8vw, 6rem) 2.5rem; }
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  padding-block: clamp(3rem, 7vw, 5.25rem) 2.75rem;
+}
+.hero-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: .75rem;
+  background: var(--wash);
+}
 .intro p { max-width: 66ch; margin-bottom: 0; }
 .eyebrow {
   color: var(--accent);
@@ -47,16 +62,17 @@ h1, h2 {
   letter-spacing: -.035em;
   margin: 0;
 }
-h1 { font-size: clamp(2.5rem, 6.6vw, 5.5rem); max-width: 15ch; }
+h1 { font-size: clamp(2.5rem, 5.35vw, 4.6rem); max-width: 15ch; }
 h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
 h3 { font-size: 1rem; margin: 1.2rem 0 .25rem; }
 .lead { font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.48; }
-.summary, .papers span { color: var(--muted); }
+.summary { color: var(--muted); }
 .contents {
   display: flex;
   flex-wrap: wrap;
   gap: .55rem 1.35rem;
   background: var(--wash);
+  border-radius: .4rem;
   padding: 1rem 1.25rem;
   font-size: .92rem;
 }
@@ -73,9 +89,17 @@ article + article { border-top: 1px solid var(--rule); }
 .tech li { background: var(--wash); padding: .14rem .58rem; border-radius: .25rem; font-size: .8rem; }
 .papers { border-top: 1px solid var(--rule); font-size: .9rem; }
 .papers h3 { margin: .8rem 0 .3rem; }
-.papers ul, .papers p { margin: 0; }
-.papers ul { padding-left: 1.1rem; }
-.papers li + li { margin-top: .3rem; }
+.papers .citation {
+  margin: .5rem 0 0;
+  padding-inline-start: 1.15rem;
+  text-indent: -1.15rem;
+  overflow-wrap: anywhere;
+}
+.papers .citation + .citation { margin-top: .75rem; }
+@media (max-width: 54rem) {
+  .intro { grid-template-columns: 1fr; }
+  .hero-art { max-width: 35rem; }
+}
 @media (max-width: 43rem) {
   .wrap { width: calc(100% - 2rem); }
   article { grid-template-columns: 1fr; }
