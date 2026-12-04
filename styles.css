@@ -118,6 +118,20 @@ article + article { border-top: 1px solid var(--rule); }
   border-radius: .4rem;
   background: var(--wash);
 }
+.case-figure { margin: 1.1rem 0 0; }
+.case-figure > a { display: block; }
+.case-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+}
+.case-figure figcaption, .figure-link {
+  margin: .5rem 0 0;
+  color: var(--muted);
+  font-size: .83rem;
+}
 .case-body > :first-child { margin-top: 0; }
 .case-body h3 + p { margin-top: 0; }
 .tech { display: flex; flex-wrap: wrap; gap: .38rem; list-style: none; padding: 0; }
