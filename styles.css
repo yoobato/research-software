@@ -1,11 +1,11 @@
 :root {
   color-scheme: light;
-  --bg: #f8f7f3;
-  --text: #202524;
-  --muted: #4a5653;
-  --rule: #d2dad5;
-  --accent: #116052;
-  --wash: #e9efeb;
+  --bg: #f6f8fc;
+  --text: #19263e;
+  --muted: #4b5970;
+  --rule: #d1daea;
+  --accent: #244773;
+  --wash: #e7edf8;
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 1.5rem; }
@@ -34,7 +34,15 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   border-bottom: 1px solid var(--rule);
 }
 .site-footer { border-top: 1px solid var(--rule); color: var(--muted); }
-.wordmark { color: var(--text); font-weight: 700; text-decoration: none; }
+.wordmark {
+  color: var(--text);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.1;
+  text-decoration: none;
+}
 .profile-links { display: flex; flex-wrap: wrap; gap: .5rem 1.15rem; }
 .profile-links a {
   display: inline-flex;
@@ -51,7 +59,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   margin-block: 1.1rem 1.25rem;
   padding: clamp(2.25rem, 6vw, 5rem);
   border-radius: .5rem;
-  background: #1b2924;
+  background: #101f3a;
   color: #fff;
 }
 .hero-art {
@@ -62,13 +70,14 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   height: 100%;
   object-fit: cover;
   object-position: 58% center;
+  filter: saturate(.65);
 }
 .intro::before {
   position: absolute;
   z-index: -1;
   inset: 0;
   content: "";
-  background: linear-gradient(90deg, rgba(16, 28, 24, .94), rgba(16, 28, 24, .84) 55%, rgba(16, 28, 24, .56));
+  background: linear-gradient(90deg, rgb(13 27 54 / .95), rgb(16 34 66 / .85) 55%, rgb(21 43 78 / .58));
 }
 .intro .eyebrow { color: #fff; }
 .intro p { max-width: 66ch; margin-bottom: 0; }
@@ -148,7 +157,7 @@ article + article { border-top: 1px solid var(--rule); }
 @media (max-width: 43rem) {
   .wrap { width: calc(100% - 2rem); }
   .intro { padding-inline: 1.4rem; }
-  .intro::before { background: rgba(16, 28, 24, .86); }
+  .intro::before { background: rgb(13 27 54 / .87); }
   article { grid-template-columns: 1fr; }
   article header p:last-child { margin-bottom: 0; }
 }
