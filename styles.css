@@ -45,21 +45,32 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .profile-links a:hover { text-decoration: underline; }
 .profile-links svg { width: 1em; height: 1em; flex: none; }
 .intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1.75rem, 5vw, 4.5rem);
-  padding-block: clamp(3rem, 7vw, 5.25rem) 2.75rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-block: 1.1rem 1.25rem;
+  padding: clamp(2.25rem, 6vw, 5rem);
+  border-radius: .5rem;
+  background: #1b2924;
+  color: #fff;
 }
 .hero-art {
-  display: block;
+  position: absolute;
+  z-index: -2;
+  inset: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
+  height: 100%;
   object-fit: cover;
-  border-radius: .75rem;
-  background: var(--wash);
+  object-position: 58% center;
 }
+.intro::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, rgba(16, 28, 24, .94), rgba(16, 28, 24, .84) 55%, rgba(16, 28, 24, .56));
+}
+.intro .eyebrow { color: #fff; }
 .intro p { max-width: 66ch; margin-bottom: 0; }
 .eyebrow {
   color: var(--accent);
@@ -97,6 +108,15 @@ article {
   padding-block: clamp(2rem, 5vw, 3.8rem);
 }
 article + article { border-top: 1px solid var(--rule); }
+.case-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin-top: 1.1rem;
+  border-radius: .4rem;
+  background: var(--wash);
+}
 .case-body > :first-child { margin-top: 0; }
 .case-body h3 + p { margin-top: 0; }
 .tech { display: flex; flex-wrap: wrap; gap: .38rem; list-style: none; padding: 0; }
@@ -110,12 +130,10 @@ article + article { border-top: 1px solid var(--rule); }
   overflow-wrap: anywhere;
 }
 .papers .citation + .citation { margin-top: .75rem; }
-@media (max-width: 54rem) {
-  .intro { grid-template-columns: 1fr; }
-  .hero-art { max-width: 35rem; }
-}
 @media (max-width: 43rem) {
   .wrap { width: calc(100% - 2rem); }
+  .intro { padding-inline: 1.4rem; }
+  .intro::before { background: rgba(16, 28, 24, .86); }
   article { grid-template-columns: 1fr; }
   article header p:last-child { margin-bottom: 0; }
 }
